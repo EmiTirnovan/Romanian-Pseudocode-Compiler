@@ -1,0 +1,101 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.autor {
+    text-align: center;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    gap: 20px;
+}
+
+.sectiune {
+    background: white;
+    padding: 15px;
+    border: 1px solid #ccc;
+    width: 50%;
+}
+
+textarea {
+    width: 100%;
+    height: 300px;
+    margin-top: 10px;
+    font-family: Consolas, monospace;
+}
+
+#output {
+    background: black;
+    color: lime;
+    height: 300px;
+    padding: 10px;
+    overflow-y: auto;
+    font-family: Consolas, monospace;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+#run {
+    display: block;
+    margin: 20px auto;
+    font-size: 16px;
+    padding: 15px 30px;
+}
+.help {
+    width: 90%;
+    margin: 30px auto;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 15px;
+}
+
+.help-text {
+    margin-top: 5px;
+    color: #555;
+}
+
+.help-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.help-table th, .help-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.help-table th {
+    background: #f2f2f2;
+}
+
+.doc-btn {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 14px;
+    background: #2c3e50;
+    color: white;
+    text-decoration: none;
+}
+.doc-btn:hover {
+    opacity: 0.9;
+}

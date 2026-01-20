@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>CPR - Compilator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Compilator Pseudocod Romanesc (CPR)</h1>
+    <p class="autor">Proiect realizat de Tirnovan Emilian-Stefan</p>
+
+    <div class="container">
+
+        <div class="sectiune">
+            <h2>Cod sursă</h2>
+
+            <input type="file" id="fileInput">
+
+            <textarea id="codSursa">
+fie x = 10
+fie y = 20
+
+scrie "Suma este:"
+scrie x + y
+            </textarea>
+        </div>
+
+        <div class="sectiune">
+            <h2>Rezultat</h2>
+            <div id="output"></div>
+            <button id="clear">Șterge consola</button>
+        </div>
+
+    </div>
+
+    <button id="run">Rulează codul</button>
+
+    <script type="module">
+        import { Lexer } from './src/Lexer.js';
+        import { Parser } from './src/Parser.js';
+        import { Interpreter } from './src/Interpreter.js';
+        import { Environment } from './src/Environment.js';
+
+        const runBtn = document.getElementById("run");
+        const clearBtn = document.getElementById("clear");
+        const codeArea = document.getElementById("codSursa");
+        const output = document.getElementById("output");
+        const fileInput = document.getElementById("fileInput");
+
+        fileInput.addEventListener("change", e => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = () => codeArea.value = reader.result;
+            reader.readAsText(file);
+        });
+
+        clearBtn.onclick = () => output.innerHTML = "";
+
+        runBtn.onclick = () => {
+            output.innerHTML = "";
+
+            try {
+                const lexer = new Lexer(codeArea.value);
+                const tokens = lexer.tokenize();
+
+                const parser = new Parser(tokens);
+                const ast = parser.produceAST();
+
+                const print = text => {
+                    const line = document.createElement("div");
+                    line.textContent = text;
+                    output.appendChild(line);
+                };
+
+                const env = new Environment();
+                const interpreter = new Interpreter(print);
+                interpreter.evaluate(ast, env);
+
+            } catch (e) {
+                output.innerHTML = "Eroare: " + e;
+            }
+        };
+    </script>
+<div class="help">
+    <h2>Help / Ghid Rapid</h2>
+    <p class="help-text">
+        Rezumat rapid cu ce poți scrie în editor.
+    </p>
+
+    <table class="help-table">
+        <tr>
+            <th>Instrucțiune</th>
+            <th>Exemplu</th>
+            <th>Ce face</th>
+        </tr>
+
+        <tr>
+            <td><b>fie</b></td>
+            <td><code>fie x = 10</code></td>
+            <td>Declară o variabilă (poate fi număr, text, boolean, etc.).</td>
+        </tr>
+
+        <tr>
+            <td><b>Tipuri acceptate</b></td>
+            <td>
+                <code>fie n = 12</code><br>
+                <code>fie z = -7</code><br>
+                <code>fie r = 3.14</code><br>
+                <code>fie ok = adevarat</code>
+            </td>
+            <td>
+                Număr natural (ex: 12), întreg (ex: -7), real/float (ex: 3.14),<br>
+                boolean: <i>adevarat</i> / <i>fals</i>.
+            </td>
+        </tr>
+
+        <tr>
+            <td><b>scrie</b></td>
+            <td><code>scrie "Salut"</code></td>
+            <td>Afișează text/valori în consolă.</td>
+        </tr>
+
+        <tr>
+            <td><b>&amp; (ampersand)</b></td>
+            <td><code>scrie "Salut " &amp; nume</code></td>
+            <td>Concatenează (lipește) texte și valori într-un singur mesaj.</td>
+        </tr>
+
+        <tr>
+            <td><b>daca / altfel</b></td>
+            <td><code>daca x &gt; 5 { scrie "ok" } altfel { scrie "nu" }</code></td>
+            <td>Execută cod în funcție de o condiție.</td>
+        </tr>
+
+        <tr>
+            <td><b>cat_timp</b></td>
+            <td><code>cat_timp (x &lt; 10) { x = x + 1 }</code></td>
+            <td>Repetă codul cât timp condiția e adevărată.</td>
+        </tr>
+
+        <tr>
+            <td><b>pentru</b></td>
+            <td><code>pentru (fie i=0; i&lt;5; i=i+1) { scrie i }</code></td>
+            <td>Buclă de tip for (inițializare, condiție, incrementare).</td>
+        </tr>
+
+        <tr>
+            <td><b>functie / returneaza</b></td>
+            <td><code>functie suma(a,b){ returneaza a+b }</code></td>
+            <td>Definește o funcție și întoarce un rezultat.</td>
+        </tr>
+
+        <tr>
+            <td><b>structura / nou</b></td>
+            <td><code>structura Om { fie nume }<br>fie o = nou Om</code></td>
+            <td>Definește o structură și creează un obiect nou.</td>
+        </tr>
+    </table>
+
+    <a class="doc-btn" href="documentatie_CPR.pdf" target="_blank">
+        Deschide documentația (PDF)
+    </a>
+</div>
+
+</body>
+</html>

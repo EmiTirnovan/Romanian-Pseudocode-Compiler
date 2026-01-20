@@ -1,0 +1,85 @@
+scrie "TESTARE LIMBAJ COMPLET"
+
+// Variabile primitive (Int, Float, Bool)
+fie a = 10
+fie b = 5.5
+fie esteActiv = adevarat
+
+scrie "Variabile:"
+scrie a
+scrie b
+scrie esteActiv
+
+//Structuri si Instantiere
+structura ContBancar {
+  fie titular
+  fie sold
+  fie activ
+}
+
+fie contulMeu = nou ContBancar
+contulMeu.titular = "Student"
+contulMeu.sold = 100
+contulMeu.activ = adevarat
+
+scrie "Structuri"
+scrie "Titular: " + contulMeu.titular
+scrie "Sold initial: " + contulMeu.sold
+
+//DACA / ALTFEL
+scrie "Test Daca/Altfel"
+daca contulMeu.sold > 50 {
+    scrie "Contul are fonduri."
+} altfel {
+    scrie "Fonduri insuficiente."
+}
+
+daca contulMeu.activ == fals {
+    scrie "Cont inactiv."
+} altfel {
+    scrie "Contul este activ."
+}
+
+//CAT_TIMP
+scrie "Test Cat_Timp (While)"
+fie contor = 3
+cat_timp contor > 0 {
+    scrie "Numaratoarea inversa: " + contor
+    contor = contor - 1
+}
+scrie "Start!"
+
+//PENTRU
+scrie "Test Pentru (For)"
+pentru (fie i = 0; i < 5; i = i + 1) {
+    scrie "Iteratia numarul: " + i
+}
+
+//Functii si Referinte (&)
+scrie "Test Functii si Referinte"
+
+functie adaugaBonus(valoare, &soldCurent) {
+    scrie "Adaugam bonus de: " + valoare
+    soldCurent = soldCurent + valoare
+}
+
+// Apelam functia cu referinta la soldul din structura
+fie soldTemp = contulMeu.sold
+adaugaBonus(50, &soldTemp)
+contulMeu.sold = soldTemp
+
+scrie "Sold dupa bonus: " + contulMeu.sold
+
+//Recursivitate
+scrie "Test Recursivitate"
+functie factorial(n) {
+    daca n < 2 {
+        returneaza 1
+    }
+    returneaza n * factorial(n - 1)
+}
+
+fie rezultat = factorial(5)
+scrie "Factorial de 5 este: " + rezultat
+
+scrie "TEST FINALIZAT CU SUCCES"
